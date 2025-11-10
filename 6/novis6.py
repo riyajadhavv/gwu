@@ -1,9 +1,6 @@
-# Assignment 6: Ant Colony Optimization (With & Without Evaporation)
-# Console Version (Ant 4 auto path shown)
 
 import numpy as np
 
-# --- Graph Setup ---
 graph = np.array([
     [0, 1, 4, 15],
     [1, 0, 8, 4],
@@ -12,9 +9,8 @@ graph = np.array([
 ])
 num_nodes = len(graph)
 
-alpha, beta, rho, Q = 1, 2, 0.1, 1.0  # rho = evaporation rate
+alpha, beta, rho, Q = 1, 2, 0.1, 1.0  
 
-# --- Helper Functions ---
 def path_length(path):
     return sum(graph[path[i]][path[i+1]] for i in range(len(path)-1))
 
@@ -40,7 +36,7 @@ def ant_walk(start, pheromone):
 def update_pheromone(pheromone, all_paths, use_evap):
     pher = pheromone.copy()
     if use_evap:
-        pher = (1 - rho) * pher  # evaporation
+        pher = (1 - rho) * pher  
     for path in all_paths:
         L = path_length(path)
         deposit = Q / L
@@ -50,7 +46,6 @@ def update_pheromone(pheromone, all_paths, use_evap):
             pher[b][a] += deposit
     return pher
 
-# --- Manual Input for Ant Paths ---
 print("Enter 3 paths (include return to start, e.g. 0 1 3 2 0):")
 paths = []
 for i in range(3):
@@ -58,23 +53,22 @@ for i in range(3):
     paths.append(p)
     print(f"Ant {i+1} length = {path_length(p)}")
 
-# --- Initialize pheromone matrix ---
+
 pheromone_init = np.ones((num_nodes, num_nodes))
 
-# --- Case 1: Without Evaporation ---
+
 pher_no_evap = update_pheromone(pheromone_init, paths, use_evap=False)
 
-# --- Case 2: With Evaporation ---
+
 pher_with_evap = update_pheromone(pheromone_init, paths, use_evap=True)
 
-# --- Display Pheromone Matrices ---
+
 print("\n=== WITHOUT EVAPORATION ===")
 print(np.round(pher_no_evap, 3))
 
 print("\n=== WITH EVAPORATION (rho = 0.1) ===")
 print(np.round(pher_with_evap, 3))
 
-# --- Ant 4 chooses path based on pheromone levels ---
 ant4_no_evap = ant_walk(0, pher_no_evap)
 ant4_with_evap = ant_walk(0, pher_with_evap)
 

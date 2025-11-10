@@ -31,7 +31,7 @@ def create_set(name):
     
     print(f"\nMembership values for Set {name}:")
     for i in range(len(x)):
-        print(f"x = {x[i]:.1f} → u{name}(x) = {values[i]:.2f}")
+        print(f"x = {x[i]:.1f} --> u{name}(x) = {values[i]:.2f}")
     return values
 
 

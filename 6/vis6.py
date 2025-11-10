@@ -1,10 +1,9 @@
-# Assignment 6: Ant Colony Optimization (With & Without Evaporation)
-# Visual Version (Bar Graph Comparison + Ant 4 Decision)
+
 
 import numpy as np
 import matplotlib.pyplot as plt
 
-# --- Graph Setup ---
+
 graph = np.array([
     [0, 1, 4, 15],
     [1, 0, 8, 4],
